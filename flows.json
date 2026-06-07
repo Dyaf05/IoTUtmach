@@ -1,1 +1,293 @@
-[]
+[
+    {
+        "id": "3db9457d6e2b094f",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "da2837b48629ba8b",
+        "type": "tab",
+        "label": "DespensaSmart Dashboard",
+        "disabled": false,
+        "info": "Dashboard con ui_template, HTML, CSS y JS. Google Fonts + Font Awesome.",
+        "env": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Local",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "nodered_despensa",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "despensa/status",
+        "birthPayload": "{\"estado\":\"online\"}",
+        "closeTopic": "despensa/status",
+        "closePayload": "{\"estado\":\"offline\"}",
+        "willTopic": "despensa/status",
+        "willPayload": "{\"estado\":\"offline\"}"
+    },
+    {
+        "id": "be245d266c0a84e4",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "1c1c1cdb21e917a9",
+        "type": "ui-theme",
+        "name": "Dark Green",
+        "colors": {
+            "surface": "#0f1a14",
+            "primary": "#2d7d46",
+            "bgPage": "#0f1a14",
+            "groupBg": "#0f1a14",
+            "groupOutline": "#0f1a14"
+        },
+        "sizes": {
+            "density": "comfortable",
+            "pagePadding": "0px",
+            "groupGap": "0px",
+            "groupBorderRadius": "0px",
+            "widgetGap": "0px"
+        }
+    },
+    {
+        "id": "d26829ac15718b53",
+        "type": "ui-page",
+        "name": "Dashboard",
+        "ui": "be245d266c0a84e4",
+        "path": "/despensa",
+        "icon": "kitchen",
+        "layout": "grid",
+        "theme": "1c1c1cdb21e917a9",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "08097862e709b11d",
+        "type": "ui-group",
+        "name": "",
+        "page": "d26829ac15718b53",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "bd9fd907819f9b5c",
+        "type": "ui-template",
+        "z": "da2837b48629ba8b",
+        "group": "08097862e709b11d",
+        "page": "",
+        "ui": "",
+        "name": "Dashboard DespensaSmart",
+        "order": 1,
+        "width": "12",
+        "height": "22",
+        "head": "",
+        "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap\" rel=\"stylesheet\">\n<link href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\" rel=\"stylesheet\">\n\n<style>\n  :root {\n    --verde:    #2d7d46;\n    --verde2:   #4caf50;\n    --verde3:   #a8d5b5;\n    --miel:     #f0a500;\n    --rojo:     #e53935;\n    --naranja:  #ff6f00;\n    --fondo:    #0f1a14;\n    --card:     #162019;\n    --card2:    #1e2e22;\n    --borde:    rgba(77,175,74,0.18);\n    --txt:      #e8f5e9;\n    --txt2:     #90a090;\n    --glow:     0 0 24px rgba(45,125,70,0.35);\n  }\n\n  * { box-sizing: border-box; margin: 0; padding: 0; }\n\n  #despensa-root {\n    font-family: 'DM Sans', sans-serif;\n    background: var(--fondo);\n    color: var(--txt);\n    min-height: 100vh;\n    padding: 20px;\n    background-image:\n      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(45,125,70,0.12) 0%, transparent 70%),\n      radial-gradient(ellipse 40% 30% at 10% 90%, rgba(76,175,80,0.08) 0%, transparent 60%);\n  }\n\n  /* ── HEADER ── */\n  .dsp-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    margin-bottom: 28px;\n    padding-bottom: 16px;\n    border-bottom: 1px solid var(--borde);\n  }\n  .dsp-logo {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n  }\n  .dsp-logo-icon {\n    width: 48px; height: 48px;\n    background: linear-gradient(135deg, var(--verde), var(--verde2));\n    border-radius: 14px;\n    display: flex; align-items: center; justify-content: center;\n    font-size: 22px;\n    box-shadow: var(--glow);\n  }\n  .dsp-title {\n    font-family: 'Syne', sans-serif;\n    font-size: 1.6rem;\n    font-weight: 800;\n    letter-spacing: -0.5px;\n    line-height: 1;\n  }\n  .dsp-title span { color: var(--verde2); }\n  .dsp-subtitle { font-size: 0.78rem; color: var(--txt2); margin-top: 3px; }\n  .dsp-clock {\n    font-family: 'Syne', sans-serif;\n    font-size: 1.3rem;\n    font-weight: 700;\n    color: var(--verde2);\n    text-align: right;\n  }\n  .dsp-fecha { font-size: 0.72rem; color: var(--txt2); text-align: right; }\n\n  /* ── KPI CARDS ── */\n  .dsp-kpis {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 14px;\n    margin-bottom: 22px;\n  }\n  .kpi-card {\n    background: var(--card);\n    border: 1px solid var(--borde);\n    border-radius: 16px;\n    padding: 18px 20px;\n    position: relative;\n    overflow: hidden;\n    transition: transform .2s, box-shadow .2s;\n  }\n  .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--glow); }\n  .kpi-card::before {\n    content: '';\n    position: absolute; top: 0; right: 0;\n    width: 70px; height: 70px;\n    background: radial-gradient(circle, var(--accent,var(--verde2)) 0%, transparent 70%);\n    opacity: .12;\n    border-radius: 50%;\n    transform: translate(20px,-20px);\n  }\n  .kpi-label { font-size: 0.72rem; color: var(--txt2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }\n  .kpi-val {\n    font-family: 'Syne', sans-serif;\n    font-size: 2rem; font-weight: 800;\n    color: var(--accent, var(--verde2));\n    line-height: 1;\n  }\n  .kpi-icon {\n    position: absolute; top: 18px; right: 18px;\n    font-size: 1.4rem;\n    color: var(--accent, var(--verde2));\n    opacity: .5;\n  }\n  .kpi-sub { font-size: 0.72rem; color: var(--txt2); margin-top: 6px; }\n\n  /* ── GRID PRINCIPAL ── */\n  .dsp-grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr 340px;\n    gap: 16px;\n    margin-bottom: 18px;\n  }\n\n  /* ── TARJETA GENÉRICA ── */\n  .dsp-card {\n    background: var(--card);\n    border: 1px solid var(--borde);\n    border-radius: 18px;\n    padding: 20px;\n  }\n  .dsp-card-title {\n    font-family: 'Syne', sans-serif;\n    font-size: 0.82rem;\n    font-weight: 700;\n    text-transform: uppercase;\n    letter-spacing: 1.5px;\n    color: var(--txt2);\n    margin-bottom: 16px;\n    display: flex;\n    align-items: center;\n    gap: 8px;\n  }\n  .dsp-card-title i { color: var(--verde2); }\n\n  /* ── BARRAS DE STOCK ── */\n  .stock-item { margin-bottom: 16px; }\n  .stock-row {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 6px;\n  }\n  .stock-name {\n    font-size: 0.85rem; font-weight: 500;\n    display: flex; align-items: center; gap: 8px;\n  }\n  .stock-emoji { font-size: 1rem; }\n  .stock-pct { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; }\n  .stock-bar-bg {\n    height: 7px; border-radius: 99px;\n    background: rgba(255,255,255,0.06);\n    overflow: hidden;\n  }\n  .stock-bar-fill {\n    height: 100%; border-radius: 99px;\n    transition: width 1s cubic-bezier(.4,0,.2,1);\n  }\n  .stock-detail { font-size: 0.7rem; color: var(--txt2); margin-top: 4px; }\n\n  /* ── GAUGE CIRCULAR ── */\n  .gauge-wrap {\n    display: flex; flex-direction: column; align-items: center;\n    gap: 10px;\n  }\n  .gauge-svg { filter: drop-shadow(0 0 12px rgba(45,125,70,0.4)); }\n  .gauge-val {\n    font-family: 'Syne', sans-serif;\n    font-size: 1.8rem; font-weight: 800;\n    text-align: center;\n  }\n  .gauge-label { font-size: 0.75rem; color: var(--txt2); text-align: center; }\n\n  /* ── FORMULARIO INGRESO ── */\n  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n  .form-group { display: flex; flex-direction: column; gap: 5px; }\n  .form-group.full { grid-column: 1/-1; }\n  .form-label { font-size: 0.72rem; color: var(--txt2); text-transform: uppercase; letter-spacing: 1px; }\n  .form-input, .form-select {\n    background: var(--card2);\n    border: 1px solid var(--borde);\n    border-radius: 10px;\n    color: var(--txt);\n    font-family: 'DM Sans', sans-serif;\n    font-size: 0.88rem;\n    padding: 9px 13px;\n    outline: none;\n    transition: border .2s, box-shadow .2s;\n  }\n  .form-input:focus, .form-select:focus {\n    border-color: var(--verde2);\n    box-shadow: 0 0 0 3px rgba(76,175,80,0.15);\n  }\n  .form-select option { background: #162019; }\n  .btn-guardar {\n    grid-column: 1/-1;\n    background: linear-gradient(135deg, var(--verde), var(--verde2));\n    border: none; border-radius: 10px;\n    color: #fff;\n    font-family: 'Syne', sans-serif;\n    font-size: 0.9rem; font-weight: 700;\n    padding: 11px;\n    cursor: pointer;\n    letter-spacing: 1px;\n    transition: opacity .2s, transform .1s;\n    display: flex; align-items: center; justify-content: center; gap: 8px;\n  }\n  .btn-guardar:hover { opacity: .9; transform: translateY(-1px); }\n  .btn-guardar:active { transform: scale(.98); }\n\n  /* ── TABLA ── */\n  .dsp-table-wrap { overflow-x: auto; max-height: 240px; overflow-y: auto; }\n  .dsp-table {\n    width: 100%; border-collapse: collapse;\n    font-size: 0.8rem;\n  }\n  .dsp-table th {\n    font-family: 'Syne', sans-serif;\n    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px;\n    color: var(--txt2);\n    padding: 8px 12px;\n    text-align: left;\n    border-bottom: 1px solid var(--borde);\n    position: sticky; top: 0;\n    background: var(--card);\n  }\n  .dsp-table td {\n    padding: 9px 12px;\n    border-bottom: 1px solid rgba(255,255,255,0.04);\n    color: var(--txt);\n  }\n  .dsp-table tr:hover td { background: rgba(76,175,80,0.05); }\n  .badge {\n    display: inline-block;\n    padding: 2px 9px; border-radius: 99px;\n    font-size: 0.68rem; font-weight: 700; font-family: 'Syne',sans-serif;\n  }\n  .badge-ok     { background: rgba(76,175,80,0.18);  color: #4caf50; }\n  .badge-bajo   { background: rgba(255,111,0,0.18);  color: #ff9800; }\n  .badge-agotado{ background: rgba(229,57,53,0.18);  color: #ef5350; }\n\n  /* ── ALERTAS PANEL ── */\n  .alert-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }\n  .alert-item {\n    background: var(--card2);\n    border-left: 3px solid var(--c, var(--verde2));\n    border-radius: 0 10px 10px 0;\n    padding: 10px 14px;\n    font-size: 0.8rem;\n    display: flex; align-items: flex-start; gap: 10px;\n    animation: slideIn .4s ease;\n  }\n  @keyframes slideIn {\n    from { opacity:0; transform: translateX(-12px); }\n    to   { opacity:1; transform: translateX(0); }\n  }\n  .alert-item i { margin-top: 2px; flex-shrink: 0; }\n  .alert-time { font-size: 0.68rem; color: var(--txt2); margin-top: 3px; }\n\n  /* ── SCROLLBAR ── */\n  ::-webkit-scrollbar { width: 5px; height: 5px; }\n  ::-webkit-scrollbar-track { background: transparent; }\n  ::-webkit-scrollbar-thumb { background: var(--verde); border-radius: 99px; }\n\n  /* ── TOAST ── */\n  #dsp-toast {\n    position: fixed; bottom: 28px; right: 28px;\n    background: var(--card2);\n    border: 1px solid var(--borde);\n    border-radius: 14px;\n    padding: 14px 20px;\n    font-size: 0.85rem;\n    box-shadow: 0 8px 30px rgba(0,0,0,0.5);\n    z-index: 9999;\n    transform: translateY(80px); opacity: 0;\n    transition: all .35s cubic-bezier(.4,0,.2,1);\n    display: flex; align-items: center; gap: 10px;\n    max-width: 320px;\n  }\n  #dsp-toast.show { transform: translateY(0); opacity: 1; }\n\n  /* ── RESPONSIVE ── */\n  @media (max-width: 900px) {\n    .dsp-kpis { grid-template-columns: repeat(2,1fr); }\n    .dsp-grid  { grid-template-columns: 1fr; }\n  }\n</style>\n\n<div id=\"despensa-root\">\n\n  <!-- HEADER -->\n  <header class=\"dsp-header\">\n    <div class=\"dsp-logo\">\n      <div class=\"dsp-logo-icon\">🥫</div>\n      <div>\n        <div class=\"dsp-title\">Despensa<span>Smart</span></div>\n        <div class=\"dsp-subtitle\">Sistema de gestión inteligente de inventario doméstico</div>\n      </div>\n    </div>\n    <div>\n      <div class=\"dsp-clock\" id=\"dsp-clock\">--:--:--</div>\n      <div class=\"dsp-fecha\" id=\"dsp-fecha\">--</div>\n    </div>\n  </header>\n\n  <!-- KPIs -->\n  <div class=\"dsp-kpis\">\n    <div class=\"kpi-card\" style=\"--accent:#4caf50\">\n      <div class=\"kpi-label\">Total productos</div>\n      <div class=\"kpi-val\" id=\"kpi-total\">0</div>\n      <i class=\"fa-solid fa-boxes-stacked kpi-icon\"></i>\n      <div class=\"kpi-sub\">en inventario</div>\n    </div>\n    <div class=\"kpi-card\" style=\"--accent:#ff9800\">\n      <div class=\"kpi-label\">Stock bajo</div>\n      <div class=\"kpi-val\" id=\"kpi-bajo\">0</div>\n      <i class=\"fa-solid fa-triangle-exclamation kpi-icon\"></i>\n      <div class=\"kpi-sub\">requieren atención</div>\n    </div>\n    <div class=\"kpi-card\" style=\"--accent:#ef5350\">\n      <div class=\"kpi-label\">Agotados</div>\n      <div class=\"kpi-val\" id=\"kpi-agotado\">0</div>\n      <i class=\"fa-solid fa-ban kpi-icon\"></i>\n      <div class=\"kpi-sub\">sin stock</div>\n    </div>\n    <div class=\"kpi-card\" style=\"--accent:#26c6da\">\n      <div class=\"kpi-label\">Peso total</div>\n      <div class=\"kpi-val\" id=\"kpi-peso\">0g</div>\n      <i class=\"fa-solid fa-weight-hanging kpi-icon\"></i>\n      <div class=\"kpi-sub\">acumulado</div>\n    </div>\n  </div>\n\n  <!-- GRID PRINCIPAL -->\n  <div class=\"dsp-grid\">\n\n    <!-- STOCK BARS -->\n    <div class=\"dsp-card\">\n      <div class=\"dsp-card-title\"><i class=\"fa-solid fa-chart-bar\"></i> Niveles de Stock</div>\n      <div id=\"stock-bars\">\n        <div style=\"color:var(--txt2);font-size:.8rem;text-align:center;padding:30px 0\">\n          Ingresa productos para ver niveles\n        </div>\n      </div>\n    </div>\n\n    <!-- TABLA -->\n    <div class=\"dsp-card\">\n      <div class=\"dsp-card-title\"><i class=\"fa-solid fa-list\"></i> Inventario Detallado</div>\n      <div class=\"dsp-table-wrap\">\n        <table class=\"dsp-table\">\n          <thead>\n            <tr>\n              <th>Producto</th>\n              <th>Cat.</th>\n              <th>Cant.</th>\n              <th>Peso</th>\n              <th>Estado</th>\n            </tr>\n          </thead>\n          <tbody id=\"tabla-body\">\n            <tr><td colspan=\"5\" style=\"text-align:center;color:var(--txt2);padding:24px\">Sin registros</td></tr>\n          </tbody>\n        </table>\n      </div>\n    </div>\n\n    <!-- PANEL DERECHO: gauge + alertas -->\n    <div style=\"display:flex;flex-direction:column;gap:16px\">\n\n      <!-- GAUGE -->\n      <div class=\"dsp-card\">\n        <div class=\"dsp-card-title\"><i class=\"fa-solid fa-gauge-high\"></i> Salud del Inventario</div>\n        <div class=\"gauge-wrap\">\n          <svg class=\"gauge-svg\" width=\"140\" height=\"90\" viewBox=\"0 0 140 90\">\n            <path d=\"M15,85 A55,55 0 0,1 125,85\" stroke=\"rgba(255,255,255,0.07)\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/>\n            <path id=\"gauge-arc\" d=\"M15,85 A55,55 0 0,1 125,85\" stroke=\"url(#gGrad)\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"\n              stroke-dasharray=\"173\" stroke-dashoffset=\"173\" style=\"transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)\"/>\n            <defs>\n              <linearGradient id=\"gGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n                <stop offset=\"0%\"   stop-color=\"#ef5350\"/>\n                <stop offset=\"50%\"  stop-color=\"#ff9800\"/>\n                <stop offset=\"100%\" stop-color=\"#4caf50\"/>\n              </linearGradient>\n            </defs>\n          </svg>\n          <div class=\"gauge-val\" id=\"gauge-pct\">0%</div>\n          <div class=\"gauge-label\">productos en estado OK</div>\n        </div>\n      </div>\n\n      <!-- ALERTAS -->\n      <div class=\"dsp-card\" style=\"flex:1\">\n        <div class=\"dsp-card-title\"><i class=\"fa-solid fa-bell\"></i> Alertas Recientes</div>\n        <div class=\"alert-list\" id=\"alert-list\">\n          <div style=\"color:var(--txt2);font-size:.78rem;text-align:center;padding:16px 0\">Sin alertas activas</div>\n        </div>\n      </div>\n\n    </div>\n  </div>\n\n  <!-- FORMULARIO -->\n  <div class=\"dsp-card\">\n    <div class=\"dsp-card-title\"><i class=\"fa-solid fa-plus-circle\"></i> Registrar / Actualizar Producto</div>\n    <div class=\"form-grid\">\n      <div class=\"form-group\">\n        <label class=\"form-label\">Producto *</label>\n        <input class=\"form-input\" id=\"f-producto\" placeholder=\"ej. Arroz, Aceite…\" autocomplete=\"off\"/>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Categoría</label>\n        <select class=\"form-select\" id=\"f-categoria\">\n          <option>Granos</option>\n          <option>Lácteos</option>\n          <option>Aceites</option>\n          <option>Conservas</option>\n          <option>Bebidas</option>\n          <option>Snacks</option>\n          <option>Limpieza</option>\n          <option>Otro</option>\n        </select>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Cantidad (uds)</label>\n        <input class=\"form-input\" id=\"f-cantidad\" type=\"number\" min=\"0\" placeholder=\"0\"/>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Peso (g)</label>\n        <input class=\"form-input\" id=\"f-peso\" type=\"number\" min=\"0\" placeholder=\"0\"/>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Stock mínimo</label>\n        <input class=\"form-input\" id=\"f-min\" type=\"number\" min=\"1\" value=\"3\" placeholder=\"3\"/>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Caducidad</label>\n        <input class=\"form-input\" id=\"f-caducidad\" type=\"date\"/>\n      </div>\n      <button class=\"btn-guardar\" onclick=\"guardarProducto()\">\n        <i class=\"fa-solid fa-floppy-disk\"></i> GUARDAR EN INVENTARIO\n      </button>\n    </div>\n  </div>\n\n</div>\n\n<!-- TOAST -->\n<div id=\"dsp-toast\"><i class=\"fa-solid fa-circle-check\" style=\"color:var(--verde2)\"></i><span id=\"toast-msg\">OK</span></div>\n\n<script>\n(function(){\n\n  /* ── Estado ── */\n  var inventario = {};\n\n  /* ── Reloj ── */\n  function tick(){\n    var n = new Date();\n    document.getElementById('dsp-clock').textContent =\n      n.toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit',second:'2-digit'});\n    document.getElementById('dsp-fecha').textContent =\n      n.toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long',year:'numeric'});\n  }\n  tick(); setInterval(tick, 1000);\n\n  /* ── Guardar producto ── */\n  window.guardarProducto = function(){\n    var nombre = document.getElementById('f-producto').value.trim();\n    if(!nombre){ toast('⚠️ Ingresa el nombre del producto','#ff9800'); return; }\n\n    var prod = {\n      nombre:    nombre,\n      categoria: document.getElementById('f-categoria').value,\n      cantidad:  parseInt(document.getElementById('f-cantidad').value)||0,\n      peso:      parseFloat(document.getElementById('f-peso').value)||0,\n      min:       parseInt(document.getElementById('f-min').value)||3,\n      caducidad: document.getElementById('f-caducidad').value,\n      ts:        new Date().toLocaleString('es-EC')\n    };\n    prod.estado = prod.cantidad === 0 ? 'AGOTADO' : prod.cantidad <= prod.min ? 'BAJO' : 'OK';\n\n    inventario[nombre] = prod;\n    renderAll();\n\n    // Enviar a Node-RED (msg al flow via ng-click scope o send)\n    if(typeof $scope !== 'undefined' && $scope.send){\n      $scope.send({ payload: prod, topic: nombre });\n    }\n\n    // Limpiar form\n    ['f-producto','f-cantidad','f-peso','f-caducidad'].forEach(function(id){\n      document.getElementById(id).value = '';\n    });\n    document.getElementById('f-min').value = 3;\n\n    toast('✅ '+nombre+' guardado correctamente','#4caf50');\n\n    if(prod.estado !== 'OK') agregarAlerta(prod);\n  };\n\n  /* ── Render completo ── */\n  function renderAll(){\n    var prods = Object.values(inventario);\n    renderKPIs(prods);\n    renderBars(prods);\n    renderTabla(prods);\n    renderGauge(prods);\n  }\n\n  /* ── KPIs ── */\n  function renderKPIs(prods){\n    var bajo    = prods.filter(function(p){ return p.estado==='BAJO'; }).length;\n    var agotado = prods.filter(function(p){ return p.estado==='AGOTADO'; }).length;\n    var pesoT   = prods.reduce(function(a,p){ return a+p.peso; },0);\n    animCount('kpi-total',   prods.length);\n    animCount('kpi-bajo',    bajo);\n    animCount('kpi-agotado', agotado);\n    document.getElementById('kpi-peso').textContent =\n      pesoT >= 1000 ? (pesoT/1000).toFixed(1)+'kg' : pesoT+'g';\n  }\n\n  /* ── Barras de stock ── */\n  function renderBars(prods){\n    var el = document.getElementById('stock-bars');\n    if(!prods.length){\n      el.innerHTML = '<div style=\"color:var(--txt2);font-size:.8rem;text-align:center;padding:30px 0\">Ingresa productos para ver niveles</div>';\n      return;\n    }\n    var emojis = { Granos:'🌾', Lácteos:'🥛', Aceites:'🫒', Conservas:'🥫', Bebidas:'🧃', Snacks:'🍿', Limpieza:'🧴', Otro:'📦' };\n    el.innerHTML = prods.slice(-8).map(function(p){\n      var maxRef = Math.max(p.min * 5, p.cantidad, 1);\n      var pct    = Math.min(Math.round((p.cantidad / maxRef) * 100), 100);\n      var color  = p.estado==='OK' ? '#4caf50' : p.estado==='BAJO' ? '#ff9800' : '#ef5350';\n      var emoji  = emojis[p.categoria] || '📦';\n      return '<div class=\"stock-item\">' +\n        '<div class=\"stock-row\">' +\n          '<div class=\"stock-name\"><span class=\"stock-emoji\">'+emoji+'</span>'+p.nombre+'</div>' +\n          '<div class=\"stock-pct\" style=\"color:'+color+'\">'+pct+'%</div>' +\n        '</div>' +\n        '<div class=\"stock-bar-bg\"><div class=\"stock-bar-fill\" style=\"width:'+pct+'%;background:'+color+'\"></div></div>' +\n        '<div class=\"stock-detail\">'+p.cantidad+' uds · '+p.peso+'g · mín: '+p.min+'</div>' +\n      '</div>';\n    }).join('');\n  }\n\n  /* ── Tabla ── */\n  function renderTabla(prods){\n    var tbody = document.getElementById('tabla-body');\n    if(!prods.length){\n      tbody.innerHTML = '<tr><td colspan=\"5\" style=\"text-align:center;color:var(--txt2);padding:24px\">Sin registros</td></tr>';\n      return;\n    }\n    tbody.innerHTML = prods.slice().reverse().map(function(p){\n      var cls = p.estado==='OK' ? 'badge-ok' : p.estado==='BAJO' ? 'badge-bajo' : 'badge-agotado';\n      var cad = p.caducidad ? ' <span style=\"color:var(--txt2);font-size:.68rem\">(cad: '+p.caducidad+')</span>' : '';\n      return '<tr>' +\n        '<td><strong>'+p.nombre+'</strong>'+cad+'</td>' +\n        '<td style=\"color:var(--txt2)\">'+p.categoria+'</td>' +\n        '<td>'+p.cantidad+'</td>' +\n        '<td>'+p.peso+'g</td>' +\n        '<td><span class=\"badge '+cls+'\">'+p.estado+'</span></td>' +\n      '</tr>';\n    }).join('');\n  }\n\n  /* ── Gauge ── */\n  function renderGauge(prods){\n    var ok  = prods.filter(function(p){ return p.estado==='OK'; }).length;\n    var pct = prods.length ? Math.round((ok/prods.length)*100) : 0;\n    var arc = document.getElementById('gauge-arc');\n    var offset = 173 - (173 * pct / 100);\n    arc.style.strokeDashoffset = offset;\n    document.getElementById('gauge-pct').textContent = pct+'%';\n  }\n\n  /* ── Alertas ── */\n  function agregarAlerta(prod){\n    var list = document.getElementById('alert-list');\n    var old  = list.querySelector('[data-placeholder]');\n    if(old) old.remove();\n\n    var color = prod.estado==='AGOTADO' ? '#ef5350' : '#ff9800';\n    var icon  = prod.estado==='AGOTADO' ? 'fa-ban' : 'fa-triangle-exclamation';\n    var msg   = prod.estado==='AGOTADO'\n      ? '🚨 <strong>'+prod.nombre+'</strong> está agotado'\n      : '⚠️ <strong>'+prod.nombre+'</strong> tiene stock bajo ('+prod.cantidad+' uds, mín: '+prod.min+')';\n    var hora  = new Date().toLocaleTimeString('es-EC');\n\n    var div = document.createElement('div');\n    div.className = 'alert-item';\n    div.style.setProperty('--c', color);\n    div.innerHTML = '<i class=\"fa-solid '+icon+'\" style=\"color:'+color+'\"></i>' +\n      '<div><div>'+msg+'</div><div class=\"alert-time\">'+hora+'</div></div>';\n\n    list.insertBefore(div, list.firstChild);\n    if(list.children.length > 8) list.removeChild(list.lastChild);\n  }\n\n  /* ── Animación contadores ── */\n  function animCount(id, target){\n    var el = document.getElementById(id);\n    var start = parseInt(el.textContent)||0;\n    var range = target - start;\n    var steps = 20; var step = 0;\n    var timer = setInterval(function(){\n      step++;\n      el.textContent = Math.round(start + range*(step/steps));\n      if(step>=steps){ el.textContent=target; clearInterval(timer); }\n    }, 25);\n  }\n\n  /* ── Toast ── */\n  var toastTimer;\n  function toast(msg, color){\n    var el  = document.getElementById('dsp-toast');\n    var ico = el.querySelector('i');\n    ico.style.color = color || 'var(--verde2)';\n    document.getElementById('toast-msg').textContent = msg;\n    el.classList.add('show');\n    clearTimeout(toastTimer);\n    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);\n  }\n\n  /* ── Recibir datos de Node-RED ── */\n  if(typeof $scope !== 'undefined'){\n    $scope.$watch('msg', function(msg){\n      if(!msg || !msg.payload) return;\n      var p = msg.payload;\n      if(p.nombre && p.cantidad !== undefined){\n        p.estado = p.cantidad===0 ? 'AGOTADO' : p.cantidad<=p.min ? 'BAJO' : 'OK';\n        inventario[p.nombre] = p;\n        renderAll();\n        if(p.estado!=='OK') agregarAlerta(p);\n      }\n    });\n  }\n\n  /* ── Datos demo para mostrar funcionalidad ── */\n  var demo = [\n    {nombre:'Arroz',   categoria:'Granos',   cantidad:12, peso:2000, min:5,  caducidad:'2025-12-01'},\n    {nombre:'Aceite',  categoria:'Aceites',  cantidad:2,  peso:900,  min:3,  caducidad:'2025-09-15'},\n    {nombre:'Leche',   categoria:'Lácteos',  cantidad:0,  peso:0,    min:4,  caducidad:''},\n    {nombre:'Fideos',  categoria:'Granos',   cantidad:5,  peso:1500, min:4,  caducidad:'2026-03-01'},\n    {nombre:'Atún',    categoria:'Conservas',cantidad:3,  peso:600,  min:4,  caducidad:'2026-01-01'},\n  ];\n  demo.forEach(function(p){\n    p.estado = p.cantidad===0?'AGOTADO':p.cantidad<=p.min?'BAJO':'OK';\n    p.ts = new Date().toLocaleString('es-EC');\n    inventario[p.nombre] = p;\n    if(p.estado!=='OK') setTimeout(function(){ agregarAlerta(p); }, 500);\n  });\n  renderAll();\n\n})();\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 400,
+        "y": 160,
+        "wires": [
+            [
+                "eed997713e3d3e3a",
+                "1514047738c7cf4f"
+            ]
+        ]
+    },
+    {
+        "id": "eed997713e3d3e3a",
+        "type": "mqtt out",
+        "z": "da2837b48629ba8b",
+        "name": "despensa/productos",
+        "topic": "despensa/productos",
+        "qos": "1",
+        "retain": "true",
+        "broker": "mqtt_broker",
+        "x": 680,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "1514047738c7cf4f",
+        "type": "debug",
+        "z": "da2837b48629ba8b",
+        "name": "Producto guardado",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 680,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "69f7506133f137bc",
+        "type": "mqtt in",
+        "z": "da2837b48629ba8b",
+        "name": "despensa/productos",
+        "topic": "despensa/productos",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 280,
+        "wires": [
+            [
+                "bd9fd907819f9b5c"
+            ]
+        ]
+    },
+    {
+        "id": "87e6eaaf78b2d3ae",
+        "type": "http in",
+        "z": "da2837b48629ba8b",
+        "name": "GET /stock",
+        "url": "/stock",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 380,
+        "wires": [
+            [
+                "08d3f50a155a8681"
+            ]
+        ]
+    },
+    {
+        "id": "08d3f50a155a8681",
+        "type": "change",
+        "z": "da2837b48629ba8b",
+        "name": "Resp stock",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"sistema\":\"DespensaSmart\",\"estado\":\"online\",\"info\":\"Dashboard activo en /dashboard/despensa\"}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "statusCode",
+                "pt": "msg",
+                "to": "200",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "headers",
+                "pt": "msg",
+                "to": "{\"Content-Type\":\"application/json\"}",
+                "tot": "json"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 360,
+        "y": 380,
+        "wires": [
+            [
+                "a2047edf13554a54"
+            ]
+        ]
+    },
+    {
+        "id": "a2047edf13554a54",
+        "type": "http response",
+        "z": "da2837b48629ba8b",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 530,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "3635615c826d0821",
+        "type": "inject",
+        "z": "da2837b48629ba8b",
+        "name": "Enviar dato demo",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "v": "despensa/sensor",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"nombre\":\"Sensor Arroz\",\"cantidad\":8,\"peso\":1600,\"categoria\":\"Granos\",\"min\":5,\"caducidad\":\"\"}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 460,
+        "wires": [
+            [
+                "bd9fd907819f9b5c"
+            ]
+        ]
+    }
+]
