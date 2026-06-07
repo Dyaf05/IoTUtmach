@@ -1,0 +1,12 @@
+{
+    "name": "dORIAN",
+    "description": "Exposicion de Git Hub",
+    "version": "0.0.1",
+    "dependencies": {},
+    "node-red": {
+        "settings": {
+            "flowFile": "flows.json",
+            "credentialsFile": "flows_cred.json"
+        }
+    }
+}
